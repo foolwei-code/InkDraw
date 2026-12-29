@@ -1,0 +1,52 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.inkdraw-board-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.inkdraw-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #4f46e5;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.inkdraw-save-badge {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 10;
+  pointer-events: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #4b5563;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.inkdraw-save-badge.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

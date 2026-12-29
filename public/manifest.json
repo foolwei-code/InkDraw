@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "InkDraw - Excalidraw 悬浮笔记板",
+  "version": "1.0.0",
+  "description": "点击右上角图标即可在当前网页弹出可拖拽、可缩放的 Excalidraw 悬浮画图板，全局同步笔记，方便边看网页边画图做笔记。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_title": "打开 / 收起 InkDraw 悬浮画板 (Alt+Shift+D)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "打开或收起 InkDraw 悬浮画板"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "board.html",
+        "assets/*",
+        "fonts/*",
+        "excalidraw-assets/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
